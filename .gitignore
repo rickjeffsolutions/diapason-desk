@@ -1,0 +1,143 @@
+# diapason-desk .gitignore
+# started from the python template then went completely off the rails — Lena stop asking why
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# venvs — yes we have three, no I won't explain
+venv/
+env/
+.env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+organ_env/
+cavaille_venv/
+# Rustam's weird local setup, don't ask
+local_venv_rk/
+
+# === Secrets — CRITICAL, ne zabud' ===
+.env
+.env.local
+.env.*.local
+secrets.yaml
+secrets.yml
+config/local.py
+config/secrets.py
+# TODO: make sure Fatima hasn't committed her stripe key again (happened twice in March)
+*.secret
+*.secrets
+*_credentials.json
+service_account*.json
+firebase_creds*.json
+
+# === Node (front-end console UI thing, CR-2291) ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.npm/
+
+# === Build artifacts ===
+dist/
+out/
+*.min.js
+*.bundle.js
+*.map
+.cache/
+.parcel-cache/
+target/
+
+# === OS noise ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# === Editors ===
+.vscode/
+# actually keep .vscode/extensions.json — it's useful
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+\#*\#
+.#*
+*.orig
+
+# === Testing / coverage ===
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+# why does pytest leave so much garbage. pourquoi
+junit*.xml
+
+# === Databases (local dev) ===
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+local_data/
+test_data/
+# the big MIDI corpus Yusuf downloaded — 4.7GB, should NOT be in the repo, JIRA-8827
+midi_corpus/
+organ_samples/
+
+# === Logs ===
+logs/
+*.log
+log/
+npm-debug.log
+# not the audit logs though — those matter for the historical tuning records
+!logs/audit/
+
+# === Misc project-specific ===
+.pipe_config_local
+render_cache/
+stop_analysis_output/
+# temp exports from the Hauptwerk bridge (see #441)
+hauptwerk_exports/
+*.hwi.tmp
+*.hwi.bak
+voicing_sessions/*/local_notes.txt
+
+# пока не трогай это
+.registry_override
